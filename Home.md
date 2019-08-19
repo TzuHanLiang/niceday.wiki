@@ -5,26 +5,16 @@ Welcome to the niceday wiki!
 - USER
   - [Register](#register)
   - [Login](#login)
-  - [Verify](#verify)
   - [Logout](#logout)
   - [Check Token](#check-token)
   - [Renew Token](#renew-token)
   - [Get Profile](#get-profile)
   - [Update Profile](#update-profile)
-  - [Checkin](#checkin)
 - ASSET
   - [Add Credit Card](#add-credit-card)
   - [Remove Credit Card](#remove-credit-card)
-  - [List Card](#list-card)
-  - [List Given Card](#list-given-card)
-  - [Read Card](#read-card)
-  - [Give Card](#give-card)
-  - [Take Card](#take-card)
-  - [Return Card](#return-card)
-- BUSINESS
-  - [Daily Summary](#daily-summary)
-  - [Monthly Summary](#monthly-summary)
-  - [Business Growth](#business-growth)
+  - [List All Events](#list-events)
+  - [Post a Event](#post-event)
 
 ## USER
 ### Register

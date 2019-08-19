@@ -388,11 +388,10 @@ ERROR: Unknown exception
     "code": "00000000",
     "message": "Unknown exception"
   }
-
 ```
 
 ### Post New Event
-Post New Event
+Post a New Event
 ```file
 API: https://play.niceday.tw/
 METHOD: POST
@@ -401,7 +400,6 @@ HEADER:
   Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
 BODY: 
   {
-
     "data": [
       {
         "title": "Diving",

@@ -28,18 +28,18 @@ Welcome to the niceday wiki!
 
 ## USER
 ### Register
-Register new user with mobile phone number, to complete the process you need to call Verify API
-You can try to login and send SMS 1 time in 5 minutes, 3 times in a day.
+Register new user with email.
 ```file
-API: https://api.cafeca.cc/api/v1/register
+API: https://play.niceday.tw/register
 METHOD: POST
 HEADER:
   Content-Type: application/json
 
 BODY:
   {
-    "mcc": "+886"
-    "mobile": "0987654321"
+    "name": "Emily Liang"
+    "email": "emilyliang@mermer.cc"
+    "password": "[]sk><21__sa"
   }
 
 SUCCESS:
@@ -58,11 +58,18 @@ ERROR: Unknown exception
     "message": "Unknown exception"
   }
 
-ERROR: Invalid mobile country code / mobile number
+ERROR: Invalid email 
   {
     "success": false,
     "code": "00000001",
-    "message": "Invalid mobile country code / mobile number"
+    "message": "Invalid email"
+  }
+
+ERROR: Used Email
+  {
+    "success": false,
+    "code": "00000002",
+    "message": "Account already exist"
   }
 
 ERROR: Try too many times
@@ -74,18 +81,17 @@ ERROR: Try too many times
 ```
 
 ### Login
-Login with mobile phone number, to complete the process you need to call Verify API.  
-You can try to login and send SMS 1 time in 5 minutes, 3 times in a day.
+Login with email.
 ```file
-API: https://api.cafeca.cc/api/v1/login
+API: https://play.niceday.tw/login
 METHOD: POST
 HEADER: 
   Content-Type: application/json
 
 BODY:
   {
-    "mcc": "+886",
-    "mobile": "0987654321"
+     "email": "emilyliang@mermer.cc"
+     "password": "[]sk><21__sa"
   }
 
 SUCCESS:
@@ -104,11 +110,11 @@ ERROR: Unknown exception
     "message": "Unknown exception"
   }
 
-ERROR: Invalid mobile country code / mobile number
+ERROR: Invalid email 
   {
     "success": false,
     "code": "00000001",
-    "message": "Invalid mobile country code / mobile number"
+    "message": "Invalid email"
   }
 
 ERROR: Try too many times
@@ -119,41 +125,10 @@ ERROR: Try too many times
   }
 ```
 
-### Verify
-Enter the verification number in SMS message and get the access token
-```file
-API: https://api.cafeca.cc/api/v1/token/:UID/:code
-METHOD: GET
-HEADER: -
-BODY: -
-SUCCESS:
-  {
-    "success": true,
-    "data": {
-      "token": "bd5e5eb049f3907175f54f5a571ba6b9fdea36ab",
-      "secret": "a70fda6bf6605269"
-    }
-  }
-
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid code
-  {
-    "success": false,
-    "code": "00000003",
-    "message": "Invalid code"
-  }
-```
-
 ### Logout
 Destroy access token
 ```file
-API: https://api.cafeca.cc/api/v1/logout
+API: https://play.niceday.tw/logout
 METHOD: GET
 HEADER:
   Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
@@ -175,7 +150,7 @@ ERROR: Unknown exception
 ### Check Token
 Check if an API token is valid
 ```file
-API: https://api.cafeca.cc/api/v1/token/verify
+API: https://play.niceday.tw/token/verify
 METHOD: POST
 HEADER:
   Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
@@ -211,7 +186,7 @@ ERROR: Token expired
 ### Renew Token
 Renew Token with token and token secret
 ```file
-API: https://api.cafeca.cc/api/v1/token/renew
+API: https://play.niceday.tw/token/renew
 METHOD: POST
 HEADER:
   Content-Type: application/json
@@ -248,7 +223,7 @@ ERROR: Invalid token / secret
 ### Get Profile
 Get user profile
 ```file
-API: https://api.cafeca.cc/api/v1/user/profile
+API: https://play.niceday.tw/user/profile
 METHOD: GET
 HEADER:
   Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
@@ -258,8 +233,10 @@ SUCCESS:
     "success": true,
     "data": {
       "UID": "bd5e5eb049f3907175f54f5a571ba6b9fdea36ab",
-      "mcc": "+886",
-      "mobile": "0987654321"
+      "account": "emilyliang@mermer.cc",
+      "orders": [],
+      "amount": 0,
+      "myEvents": [],
     }
   }
 
@@ -288,43 +265,8 @@ ERROR: Token expired
 ### Update Profile
 Update user profile
 ```file
-API: https://api.cafeca.cc/api/v1/user/profile
+API: https://play.niceday.tw/user/profile
 METHOD: PUT
-HEADER:
-  Content-Type: application/json
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-SUCCESS:
-  {
-    "success": true,
-    "data": {}
-  }
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
-
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-```
-
-### Checkin
-User checkin and earn reward
-```file
-API: https://api.cafeca.cc/api/v1/user/checkin
-METHOD: POST
 HEADER:
   Content-Type: application/json
   Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
@@ -359,7 +301,7 @@ ERROR: Token expired
 ### Add Credit Card
 Add a credit card to user account
 ```file
-API: https://api.cafeca.cc/api/v1/user/credit
+API: https://play.niceday.tw/user/credit
 METHOD: POST
 HEADER:
   Content-Type: application/json
@@ -396,7 +338,7 @@ ERROR: Token expired
 ### Remove Credit Card
 Remove a credit card from user account
 ```file
-API: https://api.cafeca.cc/api/v1/user/credit/:CCID
+API: https://play.niceday.tw/user/credit/:CCID
 METHOD: DELETE
 HEADER:
   Content-Type: application/json
@@ -428,15 +370,59 @@ ERROR: Token expired
   }
 ```
 
-### List Card
-List all cards own by current user
+### List Events
+List all events
 ```file
-API: https://api.cafeca.cc/api/v1/user/card
+API: https://play.niceday.tw/
 METHOD: GET
 HEADER:
   Content-Type: application/json
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
 BODY: -
+SUCCESS:
+  {
+    "success": true,
+    "data": [
+      {
+        "title": "Diving",
+        "image": "",
+        "location": "",
+        "price": 1750,
+        "description": ""
+      }
+    ]
+  }
+
+ERROR: Unknown exception
+  {
+    "success": false,
+    "code": "00000000",
+    "message": "Unknown exception"
+  }
+
+```
+
+### Post New Event
+Post New Event
+```file
+API: https://play.niceday.tw/
+METHOD: POST
+HEADER:
+  Content-Type: application/json
+  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
+BODY: 
+  {
+
+    "data": [
+      {
+        "title": "Diving",
+        "image": "",
+        "location": "",
+        "price": 1750,
+        "description": "",
+        "成團人數": 20,
+      }
+    ]
+  }
 SUCCESS:
   {
     "success": true,
@@ -450,7 +436,6 @@ SUCCESS:
       }
     ]
   }
-
 ERROR: Unknown exception
   {
     "success": false,
@@ -473,396 +458,6 @@ ERROR: Token expired
   }
 ```
 
-### List Given Card
-List all cards given to you, they maybe taken, returned or pending
-```file
-API: https://api.cafeca.cc/api/v1/user/given
-METHOD: GET
-HEADER:
-  Content-Type: application/json
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-BODY: -
-SUCCESS:
-  {
-    "success": true,
-    "data": [
-      {
-        "name": "ITEM",
-        "image": "",
-        "from": "",
-        "used": false,
-        "stamp": ""
-      }
-    ]
-  }
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
 
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
 
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-```
 
-### Read Card
-Get the information of a card
-```file
-API: https://api.cafeca.cc/api/v1/user/card/:CAID
-METHOD: GET
-HEADER:
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-BODY: -
-SUCCESS:
-  {
-    "success": true,
-    "data": {
-      "name": "ITEM",
-      "image": "",
-      "from": "",
-      "used": false,
-      "stamp": ""
-     }
-  }
-
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
-
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-```
-
-### Find Service Counter
-Get the service counters list of a card
-```file
-API: https://api.cafeca.cc/api/v1/user/card/:CAID/servicecounters
-METHOD: GET
-HEADER:
-  Content-Type: application/json
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-BODY: -
-SUCCESS:
-  {
-    "success": true,
-    "data": [
-      {
-        "DID":"bd5e5eb049f3907175f54f5a571ba6b9fdea36ab",
-        "name": "Emily's iPhone",
-        "image": "",
-      }
-    ]
-  }
-
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
-
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-```
-
-### Give Card
-Give a card to another user, to complete the process another user need to call Receive Card or Return Card API
-```file
-API: https://api.cafeca.cc/api/v1/user/card/:CAID/give
-METHOD: POST
-HEADER:
-  Content-Type: application/json
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-BODY:
-  {
-    to: "bd5e5eb049f3907175f54f5a571ba6b9fdea36ab"  // UID
-  }
-SUCCESS:
-  {
-    "success": true,
-    "data": {}
-  }
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
-
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-
-ERROR: Unusable card
-  {
-    "success": false,
-    "code": "00000007",
-    "message": "Unusable card, you do not have this card"
-  }
-```
-
-### Take Card
-Take a card and write a receipt
-```file
-API: https://api.cafeca.cc/api/v1/user/card/:CAID/take
-METHOD: POST
-HEADER:
-  Content-Type: application/json
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-BODY:
-  {
-    "detail": "中杯:冰:無糖:少冰:加仙草"
-  }
-
-SUCCESS:
-  {
-    "success": true,
-    "data": {}
-  }
-
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
-
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-
-ERROR: Unusable card
-  {
-    "success": false,
-    "code": "00000007",
-    "message": "Unusable card, you do not have this card"
-  }
-```
-
-### Return Card
-Return a card if you do not want this
-```file
-API: https://api.cafeca.cc/api/v1/user/card/:CAID/return
-METHOD: POST
-HEADER:
-  Content-Type: application/json
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-BODY: -
-SUCCESS:
-  {
-    "success": true,
-    "data": {}
-  }
-
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
-
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-
-ERROR: Unusable card
-  {
-    "success": false,
-    "code": "00000007",
-    "message": "Unusable card, you do not have this card"
-  }
-```
-
-## BUSINESS OPERATING
-### Daily Summary
-Get the business data of today
-```file
-API: https://api.cafeca.cc/api/v1/business/daily
-METHOD: GET
-HEADER:
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-BODY: -
-SUCCESS:
-  {
-    "success": true,
-    "data": {
-     "exchanges": 46,
-      "amount": 7680,
-    "details":[
-        {
-          "item": "Latte",
-          "price": 160,
-          "exchange": 46,
-        }
-      ],
-    }
-  }
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
-
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-```
-
-### Monthly Summary
-Get the business data of this month
-```file
-API: https://api.cafeca.cc/api/v1/business/monthly
-METHOD: GET
-HEADER:
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-BODY: -
-SUCCESS:
-  {
-    "success": true,
-    "data": {
-     "exchanges": 46,
-      "amount": 7680,
-    "details":[
-        {
-          "item": "Latte",
-          "price": 160,
-          "exchange": 46,
-        }
-      ],
-    }
-  }
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
-
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-```
-
-### Business Growth
-Get the business growth data
-```file
-API: https://api.cafeca.cc/api/v1/business/growth
-METHOD: GET
-HEADER:
-  Token: bd5e5eb049f3907175f54f5a571ba6b9fdea36ab
-BODY: -
-SUCCESS: {
-  "success": true,
-  "data": {
-  }
-}
-
-ERROR: Unknown exception
-  {
-    "success": false,
-    "code": "00000000",
-    "message": "Unknown exception"
-  }
-
-ERROR: Invalid token
-  {
-    "success": false,
-    "code": "00000004",
-    "message": "Invalid token, please login first"
-  }
-
-ERROR: Token expired
-  {
-    "success": false,
-    "code": "00000005",
-    "message": "Token expired, please renew token"
-  }
-```

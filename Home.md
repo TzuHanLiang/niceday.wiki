@@ -14,7 +14,7 @@ Welcome to the niceday wiki!
   - [Add Credit Card](#add-credit-card)
   - [Remove Credit Card](#remove-credit-card)
   - [List All Events](#list-events)
-  - [Post New Event](#post-event)
+  - [Post New Event](#post-new-event)
 
 ## USER
 ### Register
